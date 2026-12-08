@@ -14,6 +14,12 @@ EMAIL = re.compile(
 PHONE = re.compile(
     r"(?<!\w)(?:\+\d{1,3}[\s.\-]?)?(?:\(?\d{3}\)?[\s.\-]?)\d{3}[\s.\-]?\d{4}(?!\w)"
 )
+INTL_PHONE = re.compile(r"(?<!\w)\+\d{1,3}(?:[\s.\-]?\d){8,14}(?!\w)")
+TR_MOBILE = re.compile(r"(?<!\w)0?5\d{2}[\s.\-]?\d{3}[\s.\-]?\d{2}[\s.\-]?\d{2}(?!\w)")
+PRIVATE_KEY = re.compile(
+    r"-----BEGIN [A-Z ]*PRIVATE KEY-----.*?-----END [A-Z ]*PRIVATE KEY-----",
+    re.DOTALL,
+)
 KEY = re.compile(
     r"\b(?:"
     r"sk-[A-Za-z0-9_\-]{20,}"
@@ -26,9 +32,12 @@ KEY = re.compile(
 )
 
 RULES = (
+    ("key", PRIVATE_KEY, "[key]"),
     ("key", KEY, "[key]"),
     ("email", EMAIL, "[email]"),
+    ("phone", INTL_PHONE, "[phone]"),
     ("phone", PHONE, "[phone]"),
+    ("phone", TR_MOBILE, "[phone]"),
 )
 
 

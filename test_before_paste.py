@@ -24,6 +24,18 @@ class RedactTests(unittest.TestCase):
         self.assertEqual(result.text, raw)
         self.assertEqual(result.removed, 0)
 
+    def test_turkish_numbers_and_private_key(self):
+        raw = (
+            "Ara +90 532 111 22 33 veya 0532 444 55 66.\n"
+            "-----BEGIN PRIVATE KEY-----\nsecret\n-----END PRIVATE KEY-----"
+        )
+        result = redact(raw)
+        self.assertEqual(result.counts["phone"], 2)
+        self.assertEqual(result.counts["key"], 1)
+        self.assertNotIn("+90 532", result.text)
+        self.assertNotIn("0532 444", result.text)
+        self.assertNotIn("secret", result.text)
+
     def test_github_and_aws_keys(self):
         raw = "ghp_abcdefghijklmnopqrstuvwxyz012345 and AKIAIOSFODNN7EXAMPLE"
         result = redact(raw)
